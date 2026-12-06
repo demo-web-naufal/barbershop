@@ -1,211 +1,922 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jakartans Barbershop – Panggilan Tukang Cukur</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#1A1A1A;--ink2:#2a2a2a;--cream:#F8F5F0;--gold:#D4AF37;--red:#8E1B2B;--blue:#1F3A6B;--line:#e2dcd0;--ok:#2e7d4f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 'Source Sans 3',system-ui,sans-serif}
-h1,h2,h3,.disp{font-family:Oswald,Impact,sans-serif;letter-spacing:.02em;margin:0}
-a{color:inherit}
-.stripe{height:8px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,var(--cream) 14px 28px,var(--blue) 28px 42px,var(--cream) 42px 56px)}
-header{background:var(--ink);color:var(--cream);position:sticky;top:0;z-index:5}
-.bar{max-width:980px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--cream)}
-.brand b{font:700 18px Oswald;letter-spacing:.06em;color:var(--gold)}
-nav a{text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:600;font-size:15px}
-nav a.on{background:var(--gold);color:var(--ink)}
-main{max-width:980px;margin:auto;padding:16px}
-.hero{position:relative;border-radius:14px;overflow:hidden;color:var(--cream);background:var(--ink) url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=70) center/cover;padding:48px 22px}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,26,26,.94),rgba(26,26,26,.55))}
-.hero>*{position:relative}
-.hero h1{font-size:clamp(34px,8vw,60px);line-height:1.05;max-width:11em}
-.hero p{max-width:32em;margin:12px 0 20px;color:#e8e2d4}
-.btn{display:inline-block;border:0;border-radius:8px;padding:13px 20px;font:700 16px 'Source Sans 3';cursor:pointer;text-decoration:none;background:var(--gold);color:var(--ink);text-align:center}
-.btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.5}
-.btn.dark{background:var(--ink);color:var(--cream)}.btn.red{background:var(--red);color:#fff}.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}.btn.sm{padding:9px 12px;font-size:14px}.btn.ok{background:var(--ok);color:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
-.gal figure{margin:0;border-radius:10px;overflow:hidden;background:var(--ink);color:var(--cream);position:relative;min-height:150px}
-.gal img{width:100%;height:150px;object-fit:cover;display:block;opacity:.8}
-.gal figcaption{padding:8px 12px;font-family:Oswald;font-size:18px}
-.gal figcaption small{display:block;font:14px 'Source Sans 3';color:#cfc8b8}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
-.card h2{font-size:24px;margin-bottom:12px}
-.grid2{display:grid;gap:12px;grid-template-columns:1fr}
-@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}.bar{padding:10px 24px}}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
-input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #cfc7b6;border-radius:8px;font:16px 'Source Sans 3';background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus,.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
-.pk{display:grid;gap:10px}
-.pk label{margin:0;border:1.5px solid #cfc7b6;border-radius:10px;padding:12px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;font-weight:400}
-.pk input{width:auto;margin-top:5px}
-.pk label:has(input:checked){border-color:var(--gold);background:#fbf4da;box-shadow:inset 4px 0 0 var(--gold)}
-.pk b{font-family:Oswald;font-size:18px;display:block}
-.pk span{color:#555;font-size:14px}
-.pk em{margin-left:auto;font:700 16px Oswald;font-style:normal;white-space:nowrap}
-.map{width:100%;height:240px;border:0;border-radius:10px;background:#ddd;margin-top:10px}
-.hint{font-size:13px;color:#666;margin-top:4px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:8px;z-index:20;max-width:90vw;border-left:5px solid var(--red)}
-.mockbar{background:var(--gold);color:var(--ink);font-size:13px;text-align:center;padding:4px 8px}
-/* ticket */
-.ticket{background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden;max-width:460px;margin:0 auto 16px}
-.ticket .top{background:var(--ink);color:var(--cream);text-align:center;padding:18px 12px}
-.ticket .no{font:700 clamp(48px,16vw,76px) Oswald;color:var(--gold);line-height:1}
-.ticket .body{padding:16px;border-top:3px dashed var(--line)}
-.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #eee;font-size:15px}.row span:first-child{color:#666}.row span:last-child{text-align:right;font-weight:600}
-.steps{display:flex;margin:14px 0}
-.steps div{flex:1;text-align:center;font-size:13px;color:#888;position:relative;padding-top:26px}
-.steps div::before{content:"";position:absolute;top:4px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#ddd}
-.steps div.on{color:var(--ink);font-weight:700}.steps div.on::before{background:var(--gold);box-shadow:0 0 0 4px #f3e6ad}
-.steps div.done::before{background:var(--ok)}
-.q{background:var(--cream);border-radius:8px;padding:10px;text-align:center;font-weight:600}
-/* barber */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{background:var(--ink);color:var(--cream);border-radius:10px;padding:12px}
-.stat b{display:block;font:700 30px Oswald;color:var(--gold)}.stat small{color:#cfc8b8}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tabs button{flex:1;padding:11px;border:2px solid var(--ink);background:transparent;border-radius:8px;font:700 15px 'Source Sans 3';cursor:pointer}
-.tabs button.on{background:var(--ink);color:var(--gold)}
-.oc{border-left:6px solid var(--red)}.oc.p{border-left-color:var(--blue)}.oc.s{border-left-color:var(--ok)}
-.oc .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.tag{font:700 13px Oswald;background:var(--gold);padding:2px 10px;border-radius:99px;letter-spacing:.04em}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.oc.lok{border-left-color:var(--blue)}.oc.rmh{border-left-color:var(--red)}
-.tag.lok{background:var(--blue);color:#fff;font-style:normal}.tag.rmh{background:var(--red);color:#fff;font-style:normal}
-details summary{cursor:pointer;font-weight:700}details[open] summary{margin-bottom:8px}
-.hr small{font-weight:400;color:#666}.hr span:last-child{white-space:nowrap}
-.empty{text-align:center;color:#777;padding:30px 10px}
-footer{text-align:center;font-size:13px;color:#777;padding:20px}
-.pg{font-size:30px;margin:0 0 10px}
-main.wide{max-width:1180px}
-.bn{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--ink);display:flex;border-top:3px solid var(--gold)}
-.bn a{flex:1;text-align:center;color:var(--cream);text-decoration:none;font-size:12px;padding:7px 2px;font-weight:600}
-.bn a b{display:block;font-size:18px;line-height:1.2}.bn a.on{color:var(--gold)}
-body.bar{padding-bottom:66px}
-.bars{display:flex;align-items:flex-end;gap:6px;height:180px;overflow-x:auto;padding-top:6px}
-.bc1{flex:1 0 38px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
-.bc1 i{display:block;width:100%;background:var(--gold);border-radius:4px 4px 0 0}
-.bc1 small{font-size:11px;color:#666;margin-top:4px}.bc1 em{font-size:10px;font-style:normal;color:#555}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
-th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}th{background:var(--ink);color:var(--cream);font:500 14px Oswald}
-.bk{display:grid;gap:12px;grid-template-columns:1fr}.bk h3,.card h3{font-size:19px;margin-bottom:8px}
-.frow{display:flex;flex-wrap:wrap;gap:10px}.frow>div{flex:1 1 150px}
-@media(min-width:640px){.bk{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:860px){.bw{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:start}
-.bn{position:sticky;top:82px;flex-direction:column;border:0;border-radius:12px;padding:8px;gap:2px}
-.bn a{text-align:left;padding:10px 12px;border-radius:8px;font-size:15px}.bn a b{display:inline;margin-right:8px}.bn a.on{background:var(--gold);color:var(--ink)}
-body.bar{padding-bottom:0}.bk{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:420px){.btn.sm{flex:1 1 45%}.hero{padding:34px 16px}}
-@media print{header,footer,.noprint,.mockbar,.stripe,.bn{display:none!important}body{background:#fff;padding:0}.bw{display:block}main.wide{max-width:none}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jakartans Barbershop – Panggilan Tukang Cukur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1A1A1A;
+      --ink2: #2a2a2a;
+      --cream: #F8F5F0;
+      --gold: #D4AF37;
+      --red: #8E1B2B;
+      --blue: #1F3A6B;
+      --line: #e2dcd0;
+      --ok: #2e7d4f
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 16px/1.5 'Source Sans 3', system-ui, sans-serif
+    }
+
+    h1,
+    h2,
+    h3,
+    .disp {
+      font-family: Oswald, Impact, sans-serif;
+      letter-spacing: .02em;
+      margin: 0
+    }
+
+    a {
+      color: inherit
+    }
+
+    .stripe {
+      height: 8px;
+      background: repeating-linear-gradient(135deg, var(--red) 0 14px, var(--cream) 14px 28px, var(--blue) 28px 42px, var(--cream) 42px 56px)
+    }
+
+    header {
+      background: var(--ink);
+      color: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 5
+    }
+
+    .bar {
+      max-width: 980px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      margin-right: auto
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--cream)
+    }
+
+    .brand b {
+      font: 700 18px Oswald;
+      letter-spacing: .06em;
+      color: var(--gold)
+    }
+
+    nav a {
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 15px
+    }
+
+    nav a.on {
+      background: var(--gold);
+      color: var(--ink)
+    }
+
+    main {
+      max-width: 980px;
+      margin: auto;
+      padding: 16px
+    }
+
+    .hero {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      color: var(--cream);
+      background: var(--ink) url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=70) center/cover;
+      padding: 48px 22px
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(26, 26, 26, .94), rgba(26, 26, 26, .55))
+    }
+
+    .hero>* {
+      position: relative
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 8vw, 60px);
+      line-height: 1.05;
+      max-width: 11em
+    }
+
+    .hero p {
+      max-width: 32em;
+      margin: 12px 0 20px;
+      color: #e8e2d4
+    }
+
+    .btn {
+      display: inline-block;
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 20px;
+      font: 700 16px 'Source Sans 3';
+      cursor: pointer;
+      text-decoration: none;
+      background: var(--gold);
+      color: var(--ink);
+      text-align: center
+    }
+
+    .btn:hover {
+      filter: brightness(1.07)
+    }
+
+    .btn:disabled {
+      opacity: .5
+    }
+
+    .btn.dark {
+      background: var(--ink);
+      color: var(--cream)
+    }
+
+    .btn.red {
+      background: var(--red);
+      color: #fff
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 2px solid var(--ink);
+      color: var(--ink)
+    }
+
+    .btn.sm {
+      padding: 9px 12px;
+      font-size: 14px
+    }
+
+    .btn.ok {
+      background: var(--ok);
+      color: #fff
+    }
+
+    .gal {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 18px 0
+    }
+
+    .gal figure {
+      margin: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--cream);
+      position: relative;
+      min-height: 150px
+    }
+
+    .gal img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      opacity: .8
+    }
+
+    .gal figcaption {
+      padding: 8px 12px;
+      font-family: Oswald;
+      font-size: 18px
+    }
+
+    .gal figcaption small {
+      display: block;
+      font: 14px 'Source Sans 3';
+      color: #cfc8b8
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px
+    }
+
+    .card h2 {
+      font-size: 24px;
+      margin-bottom: 12px
+    }
+
+    .grid2 {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr
+    }
+
+    @media(min-width:640px) {
+      .grid2 {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .bar {
+        padding: 10px 24px
+      }
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin: 12px 0 4px
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #cfc7b6;
+      border-radius: 8px;
+      font: 16px 'Source Sans 3';
+      background: #fff;
+      color: var(--ink)
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus,
+    .btn:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 1px
+    }
+
+    .pk {
+      display: grid;
+      gap: 10px
+    }
+
+    .pk label {
+      margin: 0;
+      border: 1.5px solid #cfc7b6;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-weight: 400
+    }
+
+    .pk input {
+      width: auto;
+      margin-top: 5px
+    }
+
+    .pk label:has(input:checked) {
+      border-color: var(--gold);
+      background: #fbf4da;
+      box-shadow: inset 4px 0 0 var(--gold)
+    }
+
+    .pk b {
+      font-family: Oswald;
+      font-size: 18px;
+      display: block
+    }
+
+    .pk span {
+      color: #555;
+      font-size: 14px
+    }
+
+    .pk em {
+      margin-left: auto;
+      font: 700 16px Oswald;
+      font-style: normal;
+      white-space: nowrap
+    }
+
+    .map {
+      width: 100%;
+      height: 240px;
+      border: 0;
+      border-radius: 10px;
+      background: #ddd;
+      margin-top: 10px
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #666;
+      margin-top: 4px
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--cream);
+      padding: 12px 18px;
+      border-radius: 8px;
+      z-index: 20;
+      max-width: 90vw;
+      border-left: 5px solid var(--red)
+    }
+
+    .mockbar {
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 13px;
+      text-align: center;
+      padding: 4px 8px
+    }
+
+    /* ticket */
+    .ticket {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      max-width: 460px;
+      margin: 0 auto 16px
+    }
+
+    .ticket .top {
+      background: var(--ink);
+      color: var(--cream);
+      text-align: center;
+      padding: 18px 12px
+    }
+
+    .ticket .no {
+      font: 700 clamp(48px, 16vw, 76px) Oswald;
+      color: var(--gold);
+      line-height: 1
+    }
+
+    .ticket .body {
+      padding: 16px;
+      border-top: 3px dashed var(--line)
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 15px
+    }
+
+    .row span:first-child {
+      color: #666
+    }
+
+    .row span:last-child {
+      text-align: right;
+      font-weight: 600
+    }
+
+    .steps {
+      display: flex;
+      margin: 14px 0
+    }
+
+    .steps div {
+      flex: 1;
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+      position: relative;
+      padding-top: 26px
+    }
+
+    .steps div::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      width: 18px;
+      height: 18px;
+      margin-left: -9px;
+      border-radius: 50%;
+      background: #ddd
+    }
+
+    .steps div.on {
+      color: var(--ink);
+      font-weight: 700
+    }
+
+    .steps div.on::before {
+      background: var(--gold);
+      box-shadow: 0 0 0 4px #f3e6ad
+    }
+
+    .steps div.done::before {
+      background: var(--ok)
+    }
+
+    .q {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      font-weight: 600
+    }
+
+    /* barber */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    @media(min-width:640px) {
+      .stats {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    .stat {
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: 10px;
+      padding: 12px
+    }
+
+    .stat b {
+      display: block;
+      font: 700 30px Oswald;
+      color: var(--gold)
+    }
+
+    .stat small {
+      color: #cfc8b8
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px
+    }
+
+    .tabs button {
+      flex: 1;
+      padding: 11px;
+      border: 2px solid var(--ink);
+      background: transparent;
+      border-radius: 8px;
+      font: 700 15px 'Source Sans 3';
+      cursor: pointer
+    }
+
+    .tabs button.on {
+      background: var(--ink);
+      color: var(--gold)
+    }
+
+    .oc {
+      border-left: 6px solid var(--red)
+    }
+
+    .oc.p {
+      border-left-color: var(--blue)
+    }
+
+    .oc.s {
+      border-left-color: var(--ok)
+    }
+
+    .oc .h {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px
+    }
+
+    .tag {
+      font: 700 13px Oswald;
+      background: var(--gold);
+      padding: 2px 10px;
+      border-radius: 99px;
+      letter-spacing: .04em
+    }
+
+    .acts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .oc.lok {
+      border-left-color: var(--blue)
+    }
+
+    .oc.rmh {
+      border-left-color: var(--red)
+    }
+
+    .tag.lok {
+      background: var(--blue);
+      color: #fff;
+      font-style: normal
+    }
+
+    .tag.rmh {
+      background: var(--red);
+      color: #fff;
+      font-style: normal
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 700
+    }
+
+    details[open] summary {
+      margin-bottom: 8px
+    }
+
+    .hr small {
+      font-weight: 400;
+      color: #666
+    }
+
+    .hr span:last-child {
+      white-space: nowrap
+    }
+
+    .empty {
+      text-align: center;
+      color: #777;
+      padding: 30px 10px
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #777;
+      padding: 20px
+    }
+
+    .pg {
+      font-size: 30px;
+      margin: 0 0 10px
+    }
+
+    main.wide {
+      max-width: 1180px
+    }
+
+    .bn {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 6;
+      background: var(--ink);
+      display: flex;
+      border-top: 3px solid var(--gold)
+    }
+
+    .bn a {
+      flex: 1;
+      text-align: center;
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 12px;
+      padding: 7px 2px;
+      font-weight: 600
+    }
+
+    .bn a b {
+      display: block;
+      font-size: 18px;
+      line-height: 1.2
+    }
+
+    .bn a.on {
+      color: var(--gold)
+    }
+
+    body.bar {
+      padding-bottom: 66px
+    }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 180px;
+      overflow-x: auto;
+      padding-top: 6px
+    }
+
+    .bc1 {
+      flex: 1 0 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      height: 100%
+    }
+
+    .bc1 i {
+      display: block;
+      width: 100%;
+      background: var(--gold);
+      border-radius: 4px 4px 0 0
+    }
+
+    .bc1 small {
+      font-size: 11px;
+      color: #666;
+      margin-top: 4px
+    }
+
+    .bc1 em {
+      font-size: 10px;
+      font-style: normal;
+      color: #555
+    }
+
+    .tw {
+      overflow-x: auto
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 520px;
+      font-size: 14px
+    }
+
+    th,
+    td {
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+      text-align: left
+    }
+
+    th {
+      background: var(--ink);
+      color: var(--cream);
+      font: 500 14px Oswald
+    }
+
+    .bk {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr
+    }
+
+    .bk h3,
+    .card h3 {
+      font-size: 19px;
+      margin-bottom: 8px
+    }
+
+    .frow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .frow>div {
+      flex: 1 1 150px
+    }
+
+    @media(min-width:640px) {
+      .bk {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(min-width:860px) {
+      .bw {
+        display: grid;
+        grid-template-columns: 190px 1fr;
+        gap: 20px;
+        align-items: start
+      }
+
+      .bn {
+        position: sticky;
+        top: 82px;
+        flex-direction: column;
+        border: 0;
+        border-radius: 12px;
+        padding: 8px;
+        gap: 2px
+      }
+
+      .bn a {
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 15px
+      }
+
+      .bn a b {
+        display: inline;
+        margin-right: 8px
+      }
+
+      .bn a.on {
+        background: var(--gold);
+        color: var(--ink)
+      }
+
+      body.bar {
+        padding-bottom: 0
+      }
+
+      .bk {
+        grid-template-columns: repeat(3, 1fr)
+      }
+    }
+
+    @media(max-width:420px) {
+      .btn.sm {
+        flex: 1 1 45%
+      }
+
+      .hero {
+        padding: 34px 16px
+      }
+    }
+
+    @media print {
+
+      header,
+      footer,
+      .noprint,
+      .mockbar,
+      .stripe,
+      .bn {
+        display: none !important
+      }
+
+      body {
+        background: #fff;
+        padding: 0
+      }
+
+      .bw {
+        display: block
+      }
+
+      main.wide {
+        max-width: none
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        scroll-behavior: auto !important
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div id="mock" class="mockbar" hidden>Mode uji coba: data disimpan di browser ini (LocalStorage). Isi GOOGLE_SCRIPT_URL untuk memakai Google Sheets.</div>
-<header>
-  <div class="bar">
-    <a class="brand" href="#/"><img src="logo.png" alt="" onerror="this.style.display='none'"><b>JAKARTANS BARBERSHOP</b></a>
-    <nav><a href="#/" data-r="home">Booking</a><a href="#/tiket" data-r="tiket">Cek Antrian</a></nav>
-  </div>
-  <div class="stripe"></div>
-</header>
-<main id="app"></main>
-<footer>Berani Beda, Berani Gaya · <a href="#/barber">Halaman tukang cukur</a></footer>
+  <div id="mock" class="mockbar" hidden>Mode uji coba: data disimpan di browser ini (LocalStorage). Isi
+    GOOGLE_SCRIPT_URL untuk memakai Google Sheets.</div>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#/"><img src="logo.png" alt="" onerror="this.style.display='none'"><b>JAKARTANS
+          BARBERSHOP</b></a>
+      <nav><a href="#/" data-r="home">Booking</a><a href="#/tiket" data-r="tiket">Cek Antrian</a></nav>
+    </div>
+    <div class="stripe"></div>
+  </header>
+  <main id="app"></main>
+  <footer>Berani Beda, Berani Gaya · <a href="#/barber">Halaman tukang cukur</a></footer>
 
-<script>
-/* ===== KONFIGURASI (ganti di sini) ===== */
-const GOOGLE_SCRIPT_URL = '';            // URL Web App dari Apps Script, contoh: https://script.google.com/macros/s/XXXX/exec
-const NOMOR_WA_OWNER   = '628123456789'; // format 628xxxxxxxxxx
-const ALAMAT_BARBERSHOP = '';            // opsional, tampil di pilihan "Di Lokasi"
-/* ======================================= */
+  <script>
+    /* ===== KONFIGURASI (ganti di sini) ===== */
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwKtlbrf4TW1LMhgrzNeaIWWiFxLxK2OACXR4ZpO-PxtCDnCOoJRNCLVA-JbEt23cPW/exec';            // URL Web App dari Apps Script, contoh: https://script.google.com/macros/s/XXXX/exec
+    const NOMOR_WA_OWNER = '628123456789'; // format 628xxxxxxxxxx
+    const ALAMAT_BARBERSHOP = 'Jl. Kuningan Bar. 1 No.9, RT.6/RW.1, Kuningan Bar., Kec. Mampang Prpt., Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12710';            // opsional, tampil di pilihan "Di Lokasi"
+    /* ======================================= */
 
-const PAKET = [
-  {id:'reg',  name:'Regular Cut',            price:35000, dur:'± 30 menit', desc:'Potong rapi sesuai gaya pilihan.'},
-  {id:'prem', name:'Premium Cut + Keramas',  price:65000, dur:'± 60 menit', desc:'Potong, keramas, dan pijat kepala.'},
-  {id:'jng',  name:'Cukur Kumis & Jenggot',  price:25000, dur:'± 20 menit', desc:'Rapikan atau cukur bersih.'},
-  {id:'kids', name:'Kids Haircut',           price:30000, dur:'± 30 menit', desc:'Untuk anak di bawah 12 tahun.'}
-];
-const GAYA = ['Fade','Undercut','French Crop','Comma Hair','Rapih Standar','Konsultasi di Tempat'];
-const PREFIX = {'Di Lokasi':'LOK', 'Di Rumah':'RMH'};
-const MOCK = !GOOGLE_SCRIPT_URL;
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
-const normWA = v => { v = String(v).replace(/\D/g, ''); if (v.startsWith('0')) v = '62' + v.slice(1); else if (v.startsWith('8')) v = '62' + v; return v; };
-const fmt = s => { const d = new Date(String(s).replace(' ', 'T')); return isNaN(d) ? esc(s) : d.toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'}); };
-const isToday = s => !!s && new Date(s).toDateString() === new Date().toDateString();
-const num = o => parseInt(String(o.ID_Tiket).replace(/\D/g, ''), 10) || 0;
-const tipe = o => o.Tipe_Layanan || 'Di Rumah'; // data lama (BRB) dianggap home service
-const coordOf = s => { const m = (s || '').match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || (s || '').match(/(-?\d{1,3}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/); return m ? m[1] + ',' + m[2] : ''; };
-const mapsUrl = o => /^https?:/.test(o.Link_Maps || '') ? o.Link_Maps : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.Koordinat || o.Alamat_Lengkap);
-function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 3500); }
+    const PAKET = [
+      { id: 'reg', name: 'Regular Cut', price: 35000, dur: '± 30 menit', desc: 'Potong rapi sesuai gaya pilihan.' },
+      { id: 'prem', name: 'Premium Cut + Keramas', price: 65000, dur: '± 60 menit', desc: 'Potong, keramas, dan pijat kepala.' },
+      { id: 'jng', name: 'Cukur Kumis & Jenggot', price: 25000, dur: '± 20 menit', desc: 'Rapikan atau cukur bersih.' },
+      { id: 'kids', name: 'Kids Haircut', price: 30000, dur: '± 30 menit', desc: 'Untuk anak di bawah 12 tahun.' }
+    ];
+    const GAYA = ['Fade', 'Undercut', 'French Crop', 'Comma Hair', 'Rapih Standar', 'Konsultasi di Tempat'];
+    const PREFIX = { 'Di Lokasi': 'LOK', 'Di Rumah': 'RMH' };
+    const MOCK = !GOOGLE_SCRIPT_URL;
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+    const normWA = v => { v = String(v).replace(/\D/g, ''); if (v.startsWith('0')) v = '62' + v.slice(1); else if (v.startsWith('8')) v = '62' + v; return v; };
+    const fmt = s => { const d = new Date(String(s).replace(' ', 'T')); return isNaN(d) ? esc(s) : d.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }); };
+    const isToday = s => !!s && new Date(s).toDateString() === new Date().toDateString();
+    const num = o => parseInt(String(o.ID_Tiket).replace(/\D/g, ''), 10) || 0;
+    const tipe = o => o.Tipe_Layanan || 'Di Rumah'; // data lama (BRB) dianggap home service
+    const coordOf = s => { const m = (s || '').match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || (s || '').match(/(-?\d{1,3}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/); return m ? m[1] + ',' + m[2] : ''; };
+    const mapsUrl = o => /^https?:/.test(o.Link_Maps || '') ? o.Link_Maps : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.Koordinat || o.Alamat_Lengkap);
+    function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 3500); }
 
-/* ===== Lapisan data: Google Sheets atau LocalStorage ===== */
-const LS = 'jk_orders';
-const API = {
-  async list() {
-    if (MOCK) return JSON.parse(localStorage.getItem(LS) || '[]');
-    const j = await (await fetch(GOOGLE_SCRIPT_URL + '?action=list')).json();
-    if (!j.ok) throw new Error(j.error || 'Gagal memuat data'); return j.orders;
-  },
-  async add(o) {
-    if (MOCK) {
-      const l = await this.list(), p = PREFIX[o.Tipe_Layanan];
-      const n = Math.max(0, ...l.filter(x => String(x.ID_Tiket).startsWith(p + '-')).map(num)) + 1;
-      Object.assign(o, {ID_Tiket:p + '-' + String(n).padStart(3, '0'), Timestamp:new Date().toISOString(), Status:'Menunggu', Waktu_Selesai:''});
-      l.push(o); localStorage.setItem(LS, JSON.stringify(l)); return o;
+    /* ===== Lapisan data: Google Sheets atau LocalStorage ===== */
+    const LS = 'jk_orders';
+    const API = {
+      async list() {
+        if (MOCK) return JSON.parse(localStorage.getItem(LS) || '[]');
+        const j = await (await fetch(GOOGLE_SCRIPT_URL + '?action=list')).json();
+        if (!j.ok) throw new Error(j.error || 'Gagal memuat data'); return j.orders;
+      },
+      async add(o) {
+        if (MOCK) {
+          const l = await this.list(), p = PREFIX[o.Tipe_Layanan];
+          const n = Math.max(0, ...l.filter(x => String(x.ID_Tiket).startsWith(p + '-')).map(num)) + 1;
+          Object.assign(o, { ID_Tiket: p + '-' + String(n).padStart(3, '0'), Timestamp: new Date().toISOString(), Status: 'Menunggu', Waktu_Selesai: '' });
+          l.push(o); localStorage.setItem(LS, JSON.stringify(l)); return o;
+        }
+        const r = await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'add', data: o }) });
+        const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Gagal menyimpan'); return j.order;
+      },
+      async status(id, st) {
+        if (MOCK) {
+          const l = await this.list(), o = l.find(x => x.ID_Tiket === id);
+          o.Status = st; if (st === 'Selesai') o.Waktu_Selesai = new Date().toISOString();
+          localStorage.setItem(LS, JSON.stringify(l)); return;
+        }
+        const j = await (await fetch(GOOGLE_SCRIPT_URL + '?action=update&id=' + encodeURIComponent(id) + '&status=' + encodeURIComponent(st))).json();
+        if (!j.ok) throw new Error(j.error || 'Gagal update');
+      }
+    };
+
+    function waOwnerLink(o) {
+      const rumah = tipe(o) === 'Di Rumah';
+      const t = `*PESANAN BARU – Jakartans Barbershop*\n🎫 Tiket: ${o.ID_Tiket}\n🏷️ Tipe: ${tipe(o)}\n👤 Nama: ${o.Nama}\n📱 WA: ${o.No_WA}\n✂️ Paket: ${o.Paket_Layanan} (${rp(o.Harga)})\n💈 Gaya: ${o.Gaya_Rambut}\n🗓️ Jadwal: ${o.Tanggal_Jam}\n` +
+        (rumah ? `📍 Alamat: ${o.Alamat_Lengkap}\n🗺️ Maps: ${mapsUrl(o)}\n` : `📍 Datang ke barbershop\n`) + `📝 Catatan: ${o.Catatan || '-'}`;
+      return 'https://wa.me/' + NOMOR_WA_OWNER + '?text=' + encodeURIComponent(t);
     }
-    const r = await fetch(GOOGLE_SCRIPT_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'add', data:o})});
-    const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Gagal menyimpan'); return j.order;
-  },
-  async status(id, st) {
-    if (MOCK) {
-      const l = await this.list(), o = l.find(x => x.ID_Tiket === id);
-      o.Status = st; if (st === 'Selesai') o.Waktu_Selesai = new Date().toISOString();
-      localStorage.setItem(LS, JSON.stringify(l)); return;
+    function mapSrc(link, addr) {
+      const c = coordOf(link);
+      if (c) return `https://maps.google.com/maps?q=${c}&z=16&output=embed`;
+      if (addr && addr.trim().length > 5) return `https://maps.google.com/maps?q=${encodeURIComponent(addr)}&z=15&output=embed`;
+      return '';
     }
-    const j = await (await fetch(GOOGLE_SCRIPT_URL + '?action=update&id=' + encodeURIComponent(id) + '&status=' + encodeURIComponent(st))).json();
-    if (!j.ok) throw new Error(j.error || 'Gagal update');
-  }
-};
 
-function waOwnerLink(o) {
-  const rumah = tipe(o) === 'Di Rumah';
-  const t = `*PESANAN BARU – Jakartans Barbershop*\n🎫 Tiket: ${o.ID_Tiket}\n🏷️ Tipe: ${tipe(o)}\n👤 Nama: ${o.Nama}\n📱 WA: ${o.No_WA}\n✂️ Paket: ${o.Paket_Layanan} (${rp(o.Harga)})\n💈 Gaya: ${o.Gaya_Rambut}\n🗓️ Jadwal: ${o.Tanggal_Jam}\n` +
-    (rumah ? `📍 Alamat: ${o.Alamat_Lengkap}\n🗺️ Maps: ${mapsUrl(o)}\n` : `📍 Datang ke barbershop\n`) + `📝 Catatan: ${o.Catatan || '-'}`;
-  return 'https://wa.me/' + NOMOR_WA_OWNER + '?text=' + encodeURIComponent(t);
-}
-function mapSrc(link, addr) {
-  const c = coordOf(link);
-  if (c) return `https://maps.google.com/maps?q=${c}&z=16&output=embed`;
-  if (addr && addr.trim().length > 5) return `https://maps.google.com/maps?q=${encodeURIComponent(addr)}&z=15&output=embed`;
-  return '';
-}
+    /* ===== Router ===== */
+    let timer;
+    function route() {
+      clearInterval(timer);
+      const [, r = '', id = ''] = (location.hash.replace('#', '') || '/').split('/');
+      document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.r === (r === 'tiket' ? 'tiket' : r === '' ? 'home' : '')));
+      $('#mock').hidden = !MOCK;
+      document.body.classList.toggle('bar', r === 'barber'); $('#app').classList.toggle('wide', r === 'barber');
+      window.scrollTo(0, 0);
+      if (r === 'tiket') viewTicket(decodeURIComponent(id)); else if (r === 'barber') viewBarber(id); else viewBooking();
+    }
+    addEventListener('hashchange', route);
 
-/* ===== Router ===== */
-let timer;
-function route() {
-  clearInterval(timer);
-  const [, r = '', id = ''] = (location.hash.replace('#', '') || '/').split('/');
-  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.r === (r === 'tiket' ? 'tiket' : r === '' ? 'home' : '')));
-  $('#mock').hidden = !MOCK;
-  document.body.classList.toggle('bar', r === 'barber'); $('#app').classList.toggle('wide', r === 'barber');
-  window.scrollTo(0, 0);
-  if (r === 'tiket') viewTicket(decodeURIComponent(id)); else if (r === 'barber') viewBarber(id); else viewBooking();
-}
-addEventListener('hashchange', route);
-
-/* ===== Halaman booking ===== */
-const IMG = 'https://images.unsplash.com/';
-function viewBooking() {
-  const today = new Date().toISOString().slice(0, 10);
-  $('#app').innerHTML = `
+    /* ===== Halaman booking ===== */
+    const IMG = 'https://images.unsplash.com/';
+    function viewBooking() {
+      const today = new Date().toISOString().slice(0, 10);
+      $('#app').innerHTML = `
   <section class="hero"><h1>Cukur di barbershop atau panggil ke rumah</h1><p>Pilih layanan, pilih gaya, dan pantau antrian dari ponsel. Berani beda, berani gaya.</p><a class="btn" href="#form">Pesan Sekarang</a></section>
   <div class="gal">
     <figure><img src="${IMG}photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=500&q=70" alt="" onerror="this.remove()"><figcaption>Haircut<small>Fade, crop, dan klasik</small></figcaption></figure>
@@ -233,114 +944,114 @@ function viewBooking() {
       <iframe id="map" class="map" title="Pratinjau lokasi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe></div>
     <button class="btn" id="go" style="width:100%;font-size:18px">Pesan Sekarang</button>
   </form>`;
-  const isRumah = () => document.querySelector('[name=tipe]:checked').value === 'Di Rumah';
-  const upd = () => { const s = mapSrc($('#link').value, $('#alamat').value), f = $('#map'); f.hidden = !s; if (s && f.src !== s) f.src = s; };
-  const sync = () => { const r = isRumah(); $('#lokCard').hidden = !r; $('#alamat').required = r; if (r) upd(); };
-  document.querySelectorAll('[name=tipe]').forEach(x => x.onchange = sync);
-  let dt; const deb = () => { clearTimeout(dt); dt = setTimeout(upd, 600); };
-  $('#link').oninput = deb; $('#alamat').oninput = deb;
-  $('#gps').onclick = () => {
-    if (!navigator.geolocation) return toast('Browser tidak mendukung lokasi. Tempel link Maps manual.');
-    navigator.geolocation.getCurrentPosition(p => { $('#link').value = p.coords.latitude.toFixed(6) + ', ' + p.coords.longitude.toFixed(6); upd(); }, () => toast('Izin lokasi ditolak. Isi alamat atau tempel link Maps.'));
-  };
-  $('#form').onsubmit = async e => {
-    e.preventDefault();
-    const wa = normWA($('#wa').value);
-    if (!/^62\d{8,13}$/.test(wa)) return toast('Nomor WhatsApp tidak valid. Contoh: 081234567890');
-    const rumah = isRumah(), alamat = rumah ? $('#alamat').value.trim() : '', l = rumah ? $('#link').value.trim() : '';
-    if (rumah && alamat.length < 5) return toast('Alamat lengkap wajib diisi untuk layanan Di Rumah.');
-    const p = PAKET.find(x => x.id === document.querySelector('[name=paket]:checked').value), koor = coordOf(l);
-    const o = {Tipe_Layanan:rumah ? 'Di Rumah' : 'Di Lokasi', Nama:$('#nama').value.trim(), No_WA:wa, Paket_Layanan:p.name, Gaya_Rambut:$('#gaya').value, Tanggal_Jam:$('#tgl').value + ' ' + $('#jam').value, Alamat_Lengkap:alamat, Koordinat:koor, Link_Maps:'', Catatan:$('#cat').value.trim(), Harga:p.price};
-    if (rumah) o.Link_Maps = /^https?:/.test(l) ? l : mapsUrl({Koordinat:koor, Alamat_Lengkap:alamat});
-    const w = window.open('', '_blank'), b = $('#go'); b.disabled = true; b.textContent = 'Menyimpan…';
-    try {
-      const r = await API.add(o); localStorage.setItem('jk_last', r.ID_Tiket);
-      if (w) w.location = waOwnerLink(r); else toast('Pop-up diblokir. Kirim WhatsApp dari halaman tiket.');
-      location.hash = '#/tiket/' + r.ID_Tiket;
-    } catch (err) { if (w) w.close(); toast('Gagal memesan: ' + err.message); b.disabled = false; b.textContent = 'Pesan Sekarang'; }
-  };
-}
+      const isRumah = () => document.querySelector('[name=tipe]:checked').value === 'Di Rumah';
+      const upd = () => { const s = mapSrc($('#link').value, $('#alamat').value), f = $('#map'); f.hidden = !s; if (s && f.src !== s) f.src = s; };
+      const sync = () => { const r = isRumah(); $('#lokCard').hidden = !r; $('#alamat').required = r; if (r) upd(); };
+      document.querySelectorAll('[name=tipe]').forEach(x => x.onchange = sync);
+      let dt; const deb = () => { clearTimeout(dt); dt = setTimeout(upd, 600); };
+      $('#link').oninput = deb; $('#alamat').oninput = deb;
+      $('#gps').onclick = () => {
+        if (!navigator.geolocation) return toast('Browser tidak mendukung lokasi. Tempel link Maps manual.');
+        navigator.geolocation.getCurrentPosition(p => { $('#link').value = p.coords.latitude.toFixed(6) + ', ' + p.coords.longitude.toFixed(6); upd(); }, () => toast('Izin lokasi ditolak. Isi alamat atau tempel link Maps.'));
+      };
+      $('#form').onsubmit = async e => {
+        e.preventDefault();
+        const wa = normWA($('#wa').value);
+        if (!/^62\d{8,13}$/.test(wa)) return toast('Nomor WhatsApp tidak valid. Contoh: 081234567890');
+        const rumah = isRumah(), alamat = rumah ? $('#alamat').value.trim() : '', l = rumah ? $('#link').value.trim() : '';
+        if (rumah && alamat.length < 5) return toast('Alamat lengkap wajib diisi untuk layanan Di Rumah.');
+        const p = PAKET.find(x => x.id === document.querySelector('[name=paket]:checked').value), koor = coordOf(l);
+        const o = { Tipe_Layanan: rumah ? 'Di Rumah' : 'Di Lokasi', Nama: $('#nama').value.trim(), No_WA: wa, Paket_Layanan: p.name, Gaya_Rambut: $('#gaya').value, Tanggal_Jam: $('#tgl').value + ' ' + $('#jam').value, Alamat_Lengkap: alamat, Koordinat: koor, Link_Maps: '', Catatan: $('#cat').value.trim(), Harga: p.price };
+        if (rumah) o.Link_Maps = /^https?:/.test(l) ? l : mapsUrl({ Koordinat: koor, Alamat_Lengkap: alamat });
+        const w = window.open('', '_blank'), b = $('#go'); b.disabled = true; b.textContent = 'Menyimpan…';
+        try {
+          const r = await API.add(o); localStorage.setItem('jk_last', r.ID_Tiket);
+          if (w) w.location = waOwnerLink(r); else toast('Pop-up diblokir. Kirim WhatsApp dari halaman tiket.');
+          location.hash = '#/tiket/' + r.ID_Tiket;
+        } catch (err) { if (w) w.close(); toast('Gagal memesan: ' + err.message); b.disabled = false; b.textContent = 'Pesan Sekarang'; }
+      };
+    }
 
-/* ===== Tiket antrian ===== */
-function viewTicket(id) {
-  $('#app').innerHTML = `<div class="card noprint" style="max-width:460px;margin:0 auto 16px"><h2>Cek antrian</h2>
+    /* ===== Tiket antrian ===== */
+    function viewTicket(id) {
+      $('#app').innerHTML = `<div class="card noprint" style="max-width:460px;margin:0 auto 16px"><h2>Cek antrian</h2>
     <label for="q">Nomor tiket atau nomor WhatsApp</label><div class="acts" style="margin-top:0"><input id="q" style="flex:1" placeholder="LOK-001, RMH-001, atau 0812…" value="${esc(id || localStorage.getItem('jk_last') || '')}"><button class="btn" id="cari">Cari</button></div></div><div id="res"></div>`;
-  const cari = () => { const v = $('#q').value.trim(); if (v) location.hash = '#/tiket/' + encodeURIComponent(v); };
-  $('#cari').onclick = cari; $('#q').onkeydown = e => e.key === 'Enter' && cari();
-  if (!id) return;
-  const load = async () => {
-    let all; try { all = await API.list(); } catch (e) { return $('#res').innerHTML = '<div class="empty">Tidak bisa memuat data. Periksa koneksi lalu coba lagi.</div>'; }
-    const wa = normWA(id), up = id.toUpperCase();
-    const hits = all.filter(x => x.ID_Tiket === up || (/^\d{8,}$/.test(id.replace(/\D/g, '')) && x.No_WA === wa));
-    if (!hits.length) return $('#res').innerHTML = '<div class="empty">Tiket tidak ditemukan. Periksa nomornya atau pesan lewat halaman Booking.</div>';
-    $('#res').innerHTML = hits.sort((a, b) => String(b.Timestamp).localeCompare(String(a.Timestamp))).map(o => {
-      const st = o.Status, rumah = tipe(o) === 'Di Rumah';
-      const ahead = st === 'Menunggu' ? all.filter(x => x.Status === 'Menunggu' && String(x.Timestamp) < String(o.Timestamp)).length : 0;
-      const idx = {Menunggu:0, Diproses:1, Selesai:2}[st] ?? 0, S = ['Menunggu', rumah ? 'Dalam perjalanan / dicukur' : 'Sedang dicukur', 'Selesai'];
-      return `<div class="ticket"><div class="top"><div>Nomor antrian · ${tipe(o)}</div><div class="no">${esc(o.ID_Tiket)}</div></div><div class="body">
+      const cari = () => { const v = $('#q').value.trim(); if (v) location.hash = '#/tiket/' + encodeURIComponent(v); };
+      $('#cari').onclick = cari; $('#q').onkeydown = e => e.key === 'Enter' && cari();
+      if (!id) return;
+      const load = async () => {
+        let all; try { all = await API.list(); } catch (e) { return $('#res').innerHTML = '<div class="empty">Tidak bisa memuat data. Periksa koneksi lalu coba lagi.</div>'; }
+        const wa = normWA(id), up = id.toUpperCase();
+        const hits = all.filter(x => x.ID_Tiket === up || (/^\d{8,}$/.test(id.replace(/\D/g, '')) && x.No_WA === wa));
+        if (!hits.length) return $('#res').innerHTML = '<div class="empty">Tiket tidak ditemukan. Periksa nomornya atau pesan lewat halaman Booking.</div>';
+        $('#res').innerHTML = hits.sort((a, b) => String(b.Timestamp).localeCompare(String(a.Timestamp))).map(o => {
+          const st = o.Status, rumah = tipe(o) === 'Di Rumah';
+          const ahead = st === 'Menunggu' ? all.filter(x => x.Status === 'Menunggu' && String(x.Timestamp) < String(o.Timestamp)).length : 0;
+          const idx = { Menunggu: 0, Diproses: 1, Selesai: 2 }[st] ?? 0, S = ['Menunggu', rumah ? 'Dalam perjalanan / dicukur' : 'Sedang dicukur', 'Selesai'];
+          return `<div class="ticket"><div class="top"><div>Nomor antrian · ${tipe(o)}</div><div class="no">${esc(o.ID_Tiket)}</div></div><div class="body">
         <div class="steps">${S.map((s, i) => `<div class="${i < idx || st === 'Selesai' ? 'done' : i === idx ? 'on' : ''}">${s}</div>`).join('')}</div>
         <div class="q">${st === 'Menunggu' ? (ahead ? `Ada ${ahead} pelanggan menunggu di depan Anda` : 'Giliran Anda berikutnya') : st === 'Diproses' ? (rumah ? 'Tukang cukur sedang menuju atau mengerjakan pesanan Anda' : 'Anda sedang dicukur') : 'Pesanan selesai. Terima kasih!'}</div>
         <div style="margin-top:10px"><div class="row"><span>Tipe</span><span>${tipe(o)}</span></div><div class="row"><span>Nama</span><span>${esc(o.Nama)}</span></div><div class="row"><span>Layanan</span><span>${esc(o.Paket_Layanan)}</span></div><div class="row"><span>Gaya</span><span>${esc(o.Gaya_Rambut)}</span></div><div class="row"><span>Jadwal</span><span>${fmt(o.Tanggal_Jam)}</span></div>${rumah ? `<div class="row"><span>Alamat</span><span>${esc(o.Alamat_Lengkap)}</span></div>` : ''}<div class="row"><span>Harga</span><span>${rp(o.Harga)}</span></div></div>
         <div class="acts noprint"><button class="btn dark sm" onclick="print()">Simpan tiket</button><a class="btn sm" target="_blank" rel="noopener" href="${waOwnerLink(o)}">Kirim ke WhatsApp</a></div>
         <div class="hint noprint">Status diperbarui otomatis setiap 15 detik.</div></div></div>`;
-    }).join('');
-  };
-  load(); timer = setInterval(load, 15000);
-}
+        }).join('');
+      };
+      load(); timer = setInterval(load, 15000);
+    }
 
-/* ===== Area tukang cukur: menu per fungsi ===== */
-let flt = 'Semua', rflt = 'Semua', lastSel = [];
-const R = {per:'7', from:'', to:'', t:'Semua'};
-const BMENU = [['', '📋', 'Semua Antrian'], ['lokasi', '🏪', 'Di Lokasi'], ['panggilan', '🏠', 'Panggilan'], ['riwayat', '✅', 'Riwayat'], ['laporan', '📊', 'Laporan']];
-const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const sumH = a => a.reduce((s, o) => s + Number(o.Harga || 0), 0);
-const short = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'jt' : Math.round(n / 1000) + 'k';
-const byJadwal = (a, b) => String(a.Tanggal_Jam).localeCompare(String(b.Tanggal_Jam)) || String(a.Timestamp).localeCompare(String(b.Timestamp));
-const aktifOf = all => all.filter(o => o.Status !== 'Selesai');
-const doneOf = all => all.filter(o => o.Status === 'Selesai').sort((a, b) => String(b.Waktu_Selesai).localeCompare(String(a.Waktu_Selesai)));
-const chips = (key, cur, opts) => `<div class="tabs noprint">${opts.map(([v, n]) => `<button data-c="${key}|${v}" class="${cur === v ? 'on' : ''}">${v}${n === undefined ? '' : ' (' + n + ')'}</button>`).join('')}</div>`;
+    /* ===== Area tukang cukur: menu per fungsi ===== */
+    let flt = 'Semua', rflt = 'Semua', lastSel = [];
+    const R = { per: '7', from: '', to: '', t: 'Semua' };
+    const BMENU = [['', '📋', 'Semua Antrian'], ['lokasi', '🏪', 'Di Lokasi'], ['panggilan', '🏠', 'Panggilan'], ['riwayat', '✅', 'Riwayat'], ['laporan', '📊', 'Laporan']];
+    const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const sumH = a => a.reduce((s, o) => s + Number(o.Harga || 0), 0);
+    const short = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'jt' : Math.round(n / 1000) + 'k';
+    const byJadwal = (a, b) => String(a.Tanggal_Jam).localeCompare(String(b.Tanggal_Jam)) || String(a.Timestamp).localeCompare(String(b.Timestamp));
+    const aktifOf = all => all.filter(o => o.Status !== 'Selesai');
+    const doneOf = all => all.filter(o => o.Status === 'Selesai').sort((a, b) => String(b.Waktu_Selesai).localeCompare(String(a.Waktu_Selesai)));
+    const chips = (key, cur, opts) => `<div class="tabs noprint">${opts.map(([v, n]) => `<button data-c="${key}|${v}" class="${cur === v ? 'on' : ''}">${v}${n === undefined ? '' : ' (' + n + ')'}</button>`).join('')}</div>`;
 
-function card(o) {
-  const rumah = tipe(o) === 'Di Rumah', diproses = o.Status === 'Diproses';
-  const wa = rumah ? `Halo ${o.Nama}, tukang cukur Jakartans Barbershop sedang OTW ke lokasi Anda (tiket ${o.ID_Tiket}).` : `Halo ${o.Nama}, giliran Anda di Jakartans Barbershop sudah dekat (tiket ${o.ID_Tiket}). Silakan datang ya.`;
-  return `<div class="card oc ${rumah ? 'rmh' : 'lok'}"><div class="h"><b class="disp" style="font-size:22px">${esc(o.ID_Tiket)} · ${esc(o.Nama)}</b><span class="tag ${rumah ? 'rmh' : 'lok'}">${tipe(o)}</span></div>
+    function card(o) {
+      const rumah = tipe(o) === 'Di Rumah', diproses = o.Status === 'Diproses';
+      const wa = rumah ? `Halo ${o.Nama}, tukang cukur Jakartans Barbershop sedang OTW ke lokasi Anda (tiket ${o.ID_Tiket}).` : `Halo ${o.Nama}, giliran Anda di Jakartans Barbershop sudah dekat (tiket ${o.ID_Tiket}). Silakan datang ya.`;
+      return `<div class="card oc ${rumah ? 'rmh' : 'lok'}"><div class="h"><b class="disp" style="font-size:22px">${esc(o.ID_Tiket)} · ${esc(o.Nama)}</b><span class="tag ${rumah ? 'rmh' : 'lok'}">${tipe(o)}</span></div>
     <div class="row"><span>Status</span><span>${o.Status === 'Menunggu' ? 'Menunggu' : rumah ? 'OTW / sedang dicukur' : 'Sedang dicukur'}</span></div>
     <div class="row"><span>Layanan</span><span>${esc(o.Paket_Layanan)} · ${rp(o.Harga)}</span></div><div class="row"><span>Gaya</span><span>${esc(o.Gaya_Rambut)}</span></div><div class="row"><span>Jadwal</span><span>${fmt(o.Tanggal_Jam)}</span></div>
     ${o.Catatan ? `<div class="row"><span>Catatan</span><span>${esc(o.Catatan)}</span></div>` : ''}${rumah ? `<div class="row"><span>Alamat</span><span>${esc(o.Alamat_Lengkap)}</span></div>` : ''}
     <div class="acts">${rumah && (o.Link_Maps || o.Koordinat || o.Alamat_Lengkap) ? `<a class="btn dark sm" target="_blank" rel="noopener" href="${esc(mapsUrl(o))}">Buka Maps</a>` : ''}<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${esc(o.No_WA)}?text=${encodeURIComponent(wa)}">Chat WA Pelanggan</a>
     ${diproses ? `<button class="btn ok sm" data-s="Selesai" data-id="${esc(o.ID_Tiket)}">Tandai Selesai Dicukur</button>` : `<button class="btn ${rumah ? 'red' : 'dark'} sm" data-s="Diproses" data-id="${esc(o.ID_Tiket)}">${rumah ? 'Mulai OTW' : 'Mulai Cukur'}</button>`}</div></div>`;
-}
-const doneRow = o => `<div class="row hr"><span>${esc(o.ID_Tiket)} · ${esc(o.Nama)}<br><small>${esc(o.Paket_Layanan)} · ${fmt(o.Waktu_Selesai)}</small></span><span><i class="tag ${tipe(o) === 'Di Rumah' ? 'rmh' : 'lok'}">${tipe(o)}</i><br>${rp(o.Harga)}</span></div>`;
+    }
+    const doneRow = o => `<div class="row hr"><span>${esc(o.ID_Tiket)} · ${esc(o.Nama)}<br><small>${esc(o.Paket_Layanan)} · ${fmt(o.Waktu_Selesai)}</small></span><span><i class="tag ${tipe(o) === 'Di Rumah' ? 'rmh' : 'lok'}">${tipe(o)}</i><br>${rp(o.Harga)}</span></div>`;
 
-const VIEWS = {
-  '': all => {
-    const aktif = aktifOf(all), td = all.filter(o => isToday(o.Timestamp)), dt = doneOf(all).filter(o => isToday(o.Waktu_Selesai || o.Timestamp));
-    const cnt = t => t === 'Semua' ? aktif.length : aktif.filter(o => tipe(o) === t).length;
-    const list = aktif.filter(o => flt === 'Semua' || tipe(o) === flt).sort(byJadwal);
-    return `<h2 class="disp pg">Semua antrian</h2><div class="stats"><div class="stat"><b>${td.length}</b><small>Pesanan masuk hari ini</small></div><div class="stat"><b>${aktif.length}</b><small>Belum dikerjakan</small></div><div class="stat"><b>${dt.length}</b><small>Selesai hari ini</small></div><div class="stat"><b style="font-size:22px">${rp(sumH(dt))}</b><small>Pendapatan hari ini</small></div></div>
+    const VIEWS = {
+      '': all => {
+        const aktif = aktifOf(all), td = all.filter(o => isToday(o.Timestamp)), dt = doneOf(all).filter(o => isToday(o.Waktu_Selesai || o.Timestamp));
+        const cnt = t => t === 'Semua' ? aktif.length : aktif.filter(o => tipe(o) === t).length;
+        const list = aktif.filter(o => flt === 'Semua' || tipe(o) === flt).sort(byJadwal);
+        return `<h2 class="disp pg">Semua antrian</h2><div class="stats"><div class="stat"><b>${td.length}</b><small>Pesanan masuk hari ini</small></div><div class="stat"><b>${aktif.length}</b><small>Belum dikerjakan</small></div><div class="stat"><b>${dt.length}</b><small>Selesai hari ini</small></div><div class="stat"><b style="font-size:22px">${rp(sumH(dt))}</b><small>Pendapatan hari ini</small></div></div>
       ${chips('flt', flt, ['Semua', 'Di Lokasi', 'Di Rumah'].map(t => [t, cnt(t)]))}${list.length ? list.map(card).join('') : '<div class="empty">Tidak ada antrian yang belum dikerjakan.</div>'}`;
-  },
-  lokasi: all => VIEWS_Q(all, 'Di Lokasi', 'Antrian Di Lokasi', 'Pelanggan yang datang ke barbershop.'),
-  panggilan: all => VIEWS_Q(all, 'Di Rumah', 'Antrian Panggilan', 'Home service: pelanggan yang dikunjungi di rumah.'),
-  riwayat: all => {
-    const done = doneOf(all).filter(o => rflt === 'Semua' || tipe(o) === rflt);
-    return `<h2 class="disp pg">Riwayat selesai</h2>${chips('rflt', rflt, ['Semua', 'Di Lokasi', 'Di Rumah'].map(t => [t]))}
+      },
+      lokasi: all => VIEWS_Q(all, 'Di Lokasi', 'Antrian Di Lokasi', 'Pelanggan yang datang ke barbershop.'),
+      panggilan: all => VIEWS_Q(all, 'Di Rumah', 'Antrian Panggilan', 'Home service: pelanggan yang dikunjungi di rumah.'),
+      riwayat: all => {
+        const done = doneOf(all).filter(o => rflt === 'Semua' || tipe(o) === rflt);
+        return `<h2 class="disp pg">Riwayat selesai</h2>${chips('rflt', rflt, ['Semua', 'Di Lokasi', 'Di Rumah'].map(t => [t]))}
       <div class="hint" style="margin-bottom:8px">${done.length} pesanan selesai · total ${rp(sumH(done))}</div>
       <div class="card">${done.length ? done.map(doneRow).join('') : '<div class="empty">Belum ada yang selesai.</div>'}</div>`;
-  },
-  laporan: all => {
-    const n = new Date(), s0 = new Date(n.getFullYear(), n.getMonth(), n.getDate()), D = 864e5;
-    let a = new Date(0), b = new Date(s0.getTime() + D);
-    if (R.per === '1') a = s0; else if (R.per === '7') a = new Date(s0.getTime() - 6 * D); else if (R.per === '30') a = new Date(s0.getTime() - 29 * D); else if (R.per === 'M') a = new Date(n.getFullYear(), n.getMonth(), 1);
-    else if (R.per === 'X') { if (R.from) a = new Date(R.from + 'T00:00'); if (R.to) b = new Date(new Date(R.to + 'T00:00').getTime() + D); }
-    const inR = s => { const d = new Date(s); return d >= a && d < b; }, tf = o => R.t === 'Semua' || tipe(o) === R.t;
-    const masuk = all.filter(o => tf(o) && inR(o.Timestamp)), sel = doneOf(all).filter(o => tf(o) && inR(o.Waktu_Selesai || o.Timestamp));
-    lastSel = sel;
-    const total = sumH(sel), grp = (arr, fn) => { const m = {}; arr.forEach(o => { const k = fn(o); (m[k] = m[k] || {n:0, s:0}); m[k].n++; m[k].s += Number(o.Harga || 0); }); return Object.entries(m).sort((x, y) => y[1].s - x[1].s || y[1].n - x[1].n); };
-    const gl = g => g.length ? g.map(([k, v]) => `<div class="row"><span>${esc(k)}</span><span>${v.n}× · ${rp(v.s)}</span></div>`).join('') : '<div class="hint">Belum ada data.</div>';
-    const days = grp(sel, o => dkey(new Date(o.Waktu_Selesai || o.Timestamp))).sort((x, y) => x[0].localeCompare(y[0])).slice(-31), mx = Math.max(1, ...days.map(d => d[1].s));
-    const opt = (v, l) => `<option value="${v}" ${R.per === v ? 'selected' : ''}>${l}</option>`;
-    return `<h2 class="disp pg">Laporan</h2>
+      },
+      laporan: all => {
+        const n = new Date(), s0 = new Date(n.getFullYear(), n.getMonth(), n.getDate()), D = 864e5;
+        let a = new Date(0), b = new Date(s0.getTime() + D);
+        if (R.per === '1') a = s0; else if (R.per === '7') a = new Date(s0.getTime() - 6 * D); else if (R.per === '30') a = new Date(s0.getTime() - 29 * D); else if (R.per === 'M') a = new Date(n.getFullYear(), n.getMonth(), 1);
+        else if (R.per === 'X') { if (R.from) a = new Date(R.from + 'T00:00'); if (R.to) b = new Date(new Date(R.to + 'T00:00').getTime() + D); }
+        const inR = s => { const d = new Date(s); return d >= a && d < b; }, tf = o => R.t === 'Semua' || tipe(o) === R.t;
+        const masuk = all.filter(o => tf(o) && inR(o.Timestamp)), sel = doneOf(all).filter(o => tf(o) && inR(o.Waktu_Selesai || o.Timestamp));
+        lastSel = sel;
+        const total = sumH(sel), grp = (arr, fn) => { const m = {}; arr.forEach(o => { const k = fn(o); (m[k] = m[k] || { n: 0, s: 0 }); m[k].n++; m[k].s += Number(o.Harga || 0); }); return Object.entries(m).sort((x, y) => y[1].s - x[1].s || y[1].n - x[1].n); };
+        const gl = g => g.length ? g.map(([k, v]) => `<div class="row"><span>${esc(k)}</span><span>${v.n}× · ${rp(v.s)}</span></div>`).join('') : '<div class="hint">Belum ada data.</div>';
+        const days = grp(sel, o => dkey(new Date(o.Waktu_Selesai || o.Timestamp))).sort((x, y) => x[0].localeCompare(y[0])).slice(-31), mx = Math.max(1, ...days.map(d => d[1].s));
+        const opt = (v, l) => `<option value="${v}" ${R.per === v ? 'selected' : ''}>${l}</option>`;
+        return `<h2 class="disp pg">Laporan</h2>
     <div class="card noprint"><div class="frow"><div><label for="rper">Periode</label><select id="rper" data-r="per">${opt('1', 'Hari ini')}${opt('7', '7 hari terakhir')}${opt('30', '30 hari terakhir')}${opt('M', 'Bulan ini')}${opt('A', 'Semua')}${opt('X', 'Kustom')}</select></div>
       <div><label for="rtipe">Tipe layanan</label><select id="rtipe" data-r="t">${['Semua', 'Di Lokasi', 'Di Rumah'].map(t => `<option ${R.t === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
       ${R.per === 'X' ? `<div><label for="rfrom">Dari</label><input id="rfrom" type="date" data-r="from" value="${R.from}"></div><div><label for="rto">Sampai</label><input id="rto" type="date" data-r="to" value="${R.to}"></div>` : ''}</div>
@@ -350,37 +1061,38 @@ const VIEWS = {
     <div class="card"><h3 class="disp">Pendapatan per hari</h3>${days.length ? `<div class="bars" role="img" aria-label="Grafik pendapatan per hari">${days.map(([k, v]) => `<div class="bc1" title="${k}: ${rp(v.s)}"><em>${short(v.s)}</em><i style="height:${Math.max(2, Math.round(v.s / mx * 100))}%"></i><small>${k.slice(8)}/${k.slice(5, 7)}</small></div>`).join('')}</div>` : '<div class="empty">Belum ada pesanan selesai pada periode ini.</div>'}</div>
     <div class="bk"><div class="card"><h3 class="disp">Per tipe layanan</h3>${gl(grp(sel, tipe))}</div><div class="card"><h3 class="disp">Per paket</h3>${gl(grp(sel, o => o.Paket_Layanan))}</div><div class="card"><h3 class="disp">Gaya rambut terlaris</h3>${gl(grp(sel, o => o.Gaya_Rambut).sort((x, y) => y[1].n - x[1].n).slice(0, 6))}</div></div>
     <div class="card"><h3 class="disp">Rincian pesanan selesai</h3><div class="tw"><table><thead><tr><th>Tiket</th><th>Tipe</th><th>Nama</th><th>Paket</th><th>Selesai</th><th>Harga</th></tr></thead><tbody>${sel.length ? sel.map(o => `<tr><td>${esc(o.ID_Tiket)}</td><td>${tipe(o)}</td><td>${esc(o.Nama)}</td><td>${esc(o.Paket_Layanan)}</td><td>${fmt(o.Waktu_Selesai)}</td><td>${rp(o.Harga)}</td></tr>`).join('') : '<tr><td colspan="6" class="empty">Tidak ada data.</td></tr>'}</tbody></table></div></div>`;
-  }
-};
-function VIEWS_Q(all, t, title, sub) {
-  const aktif = aktifOf(all).filter(o => tipe(o) === t).sort(byJadwal), m = aktif.filter(o => o.Status === 'Menunggu').length;
-  return `<h2 class="disp pg">${title}</h2><div class="hint" style="margin-bottom:10px">${sub} ${m} menunggu · ${aktif.length - m} diproses.</div>${aktif.length ? aktif.map(card).join('') : '<div class="empty">Tidak ada antrian yang belum dikerjakan.</div>'}`;
-}
-function exportCSV(rows) {
-  const H = ['ID_Tiket', 'Tipe_Layanan', 'Nama', 'No_WA', 'Paket_Layanan', 'Gaya_Rambut', 'Tanggal_Jam', 'Waktu_Selesai', 'Harga'];
-  const q = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
-  const t = '\ufeff' + [H.join(','), ...rows.map(o => H.map(h => q(h === 'Tipe_Layanan' ? tipe(o) : o[h])).join(','))].join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], {type:'text/csv;charset=utf-8'})); a.download = 'laporan-barbershop-' + dkey(new Date()) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-}
-function viewBarber(sub) {
-  sub = BMENU.some(m => m[0] === sub) ? sub : '';
-  let cache = [];
-  $('#app').innerHTML = `<div class="bw"><nav class="bn" aria-label="Menu tukang cukur">${BMENU.map(([k, i, l]) => `<a href="#/barber${k ? '/' + k : ''}" class="${k === sub ? 'on' : ''}"><b aria-hidden="true">${i}</b>${l}</a>`).join('')}</nav><section id="bc"><div class="empty">Memuat…</div></section></div>`;
-  const paint = () => { $('#bc').innerHTML = VIEWS[sub](cache); };
-  const load = async () => {
-    try { cache = await API.list(); } catch (e) { return $('#bc').innerHTML = '<div class="empty">Tidak bisa memuat data dari Google Sheets.</div>'; }
-    paint();
-  };
-  $('#bc').onclick = async e => {
-    const c = e.target.closest('[data-c]'), s = e.target.closest('[data-s]'), x = e.target.closest('[data-x]');
-    if (c) { const [k, v] = c.dataset.c.split('|'); if (k === 'flt') flt = v; else rflt = v; paint(); }
-    if (x) { if (x.dataset.x === 'csv') exportCSV(lastSel); else if (x.dataset.x === 'print') print(); else load(); }
-    if (s) { s.disabled = true; try { await API.status(s.dataset.id, s.dataset.s); toast(s.dataset.id + ': ' + s.dataset.s); } catch (err) { toast(err.message); } load(); }
-  };
-  $('#bc').onchange = e => { const r = e.target.dataset.r; if (r) { R[r] = e.target.value; paint(); } };
-  load(); if (sub !== 'laporan') timer = setInterval(load, 20000); // antrian refresh 20 detik; laporan manual agar filter tidak terganggu
-}
-route();
-</script>
+      }
+    };
+    function VIEWS_Q(all, t, title, sub) {
+      const aktif = aktifOf(all).filter(o => tipe(o) === t).sort(byJadwal), m = aktif.filter(o => o.Status === 'Menunggu').length;
+      return `<h2 class="disp pg">${title}</h2><div class="hint" style="margin-bottom:10px">${sub} ${m} menunggu · ${aktif.length - m} diproses.</div>${aktif.length ? aktif.map(card).join('') : '<div class="empty">Tidak ada antrian yang belum dikerjakan.</div>'}`;
+    }
+    function exportCSV(rows) {
+      const H = ['ID_Tiket', 'Tipe_Layanan', 'Nama', 'No_WA', 'Paket_Layanan', 'Gaya_Rambut', 'Tanggal_Jam', 'Waktu_Selesai', 'Harga'];
+      const q = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+      const t = '\ufeff' + [H.join(','), ...rows.map(o => H.map(h => q(h === 'Tipe_Layanan' ? tipe(o) : o[h])).join(','))].join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv;charset=utf-8' })); a.download = 'laporan-barbershop-' + dkey(new Date()) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+    function viewBarber(sub) {
+      sub = BMENU.some(m => m[0] === sub) ? sub : '';
+      let cache = [];
+      $('#app').innerHTML = `<div class="bw"><nav class="bn" aria-label="Menu tukang cukur">${BMENU.map(([k, i, l]) => `<a href="#/barber${k ? '/' + k : ''}" class="${k === sub ? 'on' : ''}"><b aria-hidden="true">${i}</b>${l}</a>`).join('')}</nav><section id="bc"><div class="empty">Memuat…</div></section></div>`;
+      const paint = () => { $('#bc').innerHTML = VIEWS[sub](cache); };
+      const load = async () => {
+        try { cache = await API.list(); } catch (e) { return $('#bc').innerHTML = '<div class="empty">Tidak bisa memuat data dari Google Sheets.</div>'; }
+        paint();
+      };
+      $('#bc').onclick = async e => {
+        const c = e.target.closest('[data-c]'), s = e.target.closest('[data-s]'), x = e.target.closest('[data-x]');
+        if (c) { const [k, v] = c.dataset.c.split('|'); if (k === 'flt') flt = v; else rflt = v; paint(); }
+        if (x) { if (x.dataset.x === 'csv') exportCSV(lastSel); else if (x.dataset.x === 'print') print(); else load(); }
+        if (s) { s.disabled = true; try { await API.status(s.dataset.id, s.dataset.s); toast(s.dataset.id + ': ' + s.dataset.s); } catch (err) { toast(err.message); } load(); }
+      };
+      $('#bc').onchange = e => { const r = e.target.dataset.r; if (r) { R[r] = e.target.value; paint(); } };
+      load(); if (sub !== 'laporan') timer = setInterval(load, 20000); // antrian refresh 20 detik; laporan manual agar filter tidak terganggu
+    }
+    route();
+  </script>
 </body>
+
 </html>
