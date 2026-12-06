@@ -699,10 +699,11 @@
     }
 
     .bn a.on {
-      color: var(--gold)
+      color: var(--gold);
+      background: rgba(212, 175, 55, .2)
     }
 
-    body.bar {
+    body.isbarber {
       padding-bottom: 66px
     }
 
@@ -830,7 +831,7 @@
         color: var(--ink)
       }
 
-      body.bar {
+      body.isbarber {
         padding-bottom: 0
       }
 
@@ -1127,7 +1128,7 @@
       const [, r = '', id = ''] = (location.hash.replace('#', '') || '/').split('/');
       document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.r === (r === 'tiket' ? 'tiket' : r === '' ? 'home' : '')));
       $('#mock').hidden = !MOCK;
-      document.body.classList.toggle('bar', r === 'barber'); $('#app').classList.toggle('wide', r === 'barber');
+      document.body.classList.toggle('isbarber', r === 'barber'); $('#app').classList.toggle('wide', r === 'barber');
       window.scrollTo(0, 0);
       if (r === 'tiket') viewTicket(decodeURIComponent(id)); else if (r === 'barber') viewBarber(id); else viewBooking();
     }
