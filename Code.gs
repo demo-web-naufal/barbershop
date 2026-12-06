@@ -12,13 +12,17 @@
  *
  * Nomor tiket: Di Lokasi = LOK-001, Di Rumah = RMH-001 (hitungan terpisah).
  */
+// Kosongkan jika script dibuat lewat Spreadsheet > Extensions > Apps Script.
+// Isi dengan ID spreadsheet (bagian antara /d/ dan /edit pada URL) jika script dibuat di script.google.com.
+const SPREADSHEET_ID = '';
 const SHEET_NAME = 'Pesanan';
 const HEADERS = ['ID_Tiket','Timestamp','Nama','No_WA','Paket_Layanan','Gaya_Rambut','Tanggal_Jam','Alamat_Lengkap','Link_Maps','Catatan','Status','Harga','Waktu_Selesai','Tipe_Layanan','Koordinat'];
 const VALID_STATUS = ['Menunggu', 'Diproses', 'Selesai'];
 const PREFIX = { 'Di Lokasi': 'LOK', 'Di Rumah': 'RMH' };
 
 function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('Script belum terhubung ke Spreadsheet. Buka script lewat Spreadsheet > Extensions > Apps Script, atau isi SPREADSHEET_ID di bagian atas kode.');
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) sh = ss.insertSheet(SHEET_NAME);
   const hr = sh.getRange(1, 1, 1, HEADERS.length);
@@ -64,7 +68,7 @@ function doGet(e) {
         if (idx < 0) return json_({ ok: false, error: 'Tiket tidak ditemukan' });
         const row = idx + 2;
         sh.getRange(row, HEADERS.indexOf('Status') + 1).setValue(p.status);
-        if (p.status === 'Selesai') sh.getRange(row, HEADERS.indexOf('Waktu_Selesai') + 1).setValue(new Date().toISOString());
+        sh.getRange(row, HEADERS.indexOf('Waktu_Selesai') + 1).setValue(p.status === 'Selesai' ? new Date().toISOString() : '');
         return json_({ ok: true });
       } finally { lock.releaseLock(); }
     }

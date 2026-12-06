@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jakartans Barbershop – Panggilan Tukang Cukur</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
@@ -849,6 +849,160 @@
       }
     }
 
+    #bc {
+      min-width: 0
+    }
+
+    .row span:last-child {
+      min-width: 0;
+      overflow-wrap: anywhere
+    }
+
+    .card .h {
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .oc .h b {
+      overflow-wrap: anywhere
+    }
+
+    .bn {
+      padding-bottom: env(safe-area-inset-bottom)
+    }
+
+    .ktabs,
+    .kb {
+      display: block
+    }
+
+    .kcol {
+      display: none
+    }
+
+    .kcol.on {
+      display: block
+    }
+
+    .kh {
+      font-size: 17px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--cream);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-left: 6px solid var(--gold)
+    }
+
+    .kh.Diproses {
+      border-left-color: var(--blue)
+    }
+
+    .kh.Selesai {
+      border-left-color: var(--ok)
+    }
+
+    .kh span {
+      color: var(--gold)
+    }
+
+    .kc {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--red);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      overflow-wrap: anywhere
+    }
+
+    .kc.lok {
+      border-left-color: var(--blue)
+    }
+
+    .kc .h {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px
+    }
+
+    .kc .h b {
+      font: 700 18px Oswald
+    }
+
+    .kn {
+      font-weight: 700;
+      font-size: 17px
+    }
+
+    .kc .acts .btn {
+      flex: 1 1 40%
+    }
+
+    @media(max-width:520px) {
+      main {
+        padding: 12px
+      }
+
+      .pg {
+        font-size: 26px
+      }
+
+      .oc .h b {
+        font-size: 19px !important
+      }
+
+      .acts .btn {
+        flex: 1 1 100%
+      }
+
+      .kc .acts .btn {
+        flex: 1 1 40%
+      }
+
+      .tabs button {
+        padding: 10px 4px;
+        font-size: 14px
+      }
+
+      .bn a {
+        font-size: 11px
+      }
+    }
+
+    @media(max-width:380px) {
+      .bn a {
+        font-size: 10px;
+        padding: 7px 0
+      }
+
+      .bn a b {
+        font-size: 16px
+      }
+    }
+
+    @media(min-width:900px) {
+      .ktabs {
+        display: none
+      }
+
+      .kb {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        align-items: start
+      }
+
+      .kcol,
+      .kcol.on {
+        display: block
+      }
+    }
+
     @media print {
 
       header,
@@ -945,7 +1099,7 @@
       async status(id, st) {
         if (MOCK) {
           const l = await this.list(), o = l.find(x => x.ID_Tiket === id);
-          o.Status = st; if (st === 'Selesai') o.Waktu_Selesai = new Date().toISOString();
+          o.Status = st; o.Waktu_Selesai = st === 'Selesai' ? new Date().toISOString() : '';
           localStorage.setItem(LS, JSON.stringify(l)); return;
         }
         const j = await (await fetch(GOOGLE_SCRIPT_URL + '?action=update&id=' + encodeURIComponent(id) + '&status=' + encodeURIComponent(st))).json();
@@ -1067,9 +1221,9 @@
     }
 
     /* ===== Area tukang cukur: menu per fungsi ===== */
-    let flt = 'Semua', rflt = 'Semua', lastSel = [];
+    let flt = 'Semua', rflt = 'Semua', stab = 'Menunggu', lastSel = [];
     const R = { per: '7', from: '', to: '', t: 'Semua' };
-    const BMENU = [['', '📋', 'Semua Antrian'], ['lokasi', '🏪', 'Di Lokasi'], ['panggilan', '🏠', 'Panggilan'], ['riwayat', '✅', 'Riwayat'], ['laporan', '📊', 'Laporan']];
+    const BMENU = [['', '📋', 'Antrian'], ['lokasi', '🏪', 'Di Lokasi'], ['panggilan', '🏠', 'Panggilan'], ['status', '🔄', 'Status'], ['riwayat', '✅', 'Riwayat'], ['laporan', '📊', 'Laporan']];
     const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const sumH = a => a.reduce((s, o) => s + Number(o.Harga || 0), 0);
     const short = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'jt' : Math.round(n / 1000) + 'k';
@@ -1100,6 +1254,21 @@
       },
       lokasi: all => VIEWS_Q(all, 'Di Lokasi', 'Antrian Di Lokasi', 'Pelanggan yang datang ke barbershop.'),
       panggilan: all => VIEWS_Q(all, 'Di Rumah', 'Antrian Panggilan', 'Home service: pelanggan yang dikunjungi di rumah.'),
+      status: all => {
+        const kcard = o => {
+          const rumah = tipe(o) === 'Di Rumah', st = o.Status, id = esc(o.ID_Tiket);
+          const main = st === 'Menunggu' ? `<button class="btn ${rumah ? 'red' : 'dark'} sm" data-s="Diproses" data-id="${id}">${rumah ? 'Mulai OTW' : 'Mulai Cukur'}</button>` : st === 'Diproses' ? `<button class="btn ok sm" data-s="Selesai" data-id="${id}">Tandai Selesai</button>` : '';
+          const back = st === 'Diproses' ? `<button class="btn ghost sm" data-s="Menunggu" data-id="${id}">↩ Menunggu</button>` : st === 'Selesai' ? `<button class="btn ghost sm" data-s="Diproses" data-id="${id}">↩ Buka lagi</button>` : '';
+          const map = rumah && st !== 'Selesai' ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="${esc(mapsUrl(o))}">Maps</a>` : '';
+          return `<div class="kc ${rumah ? 'rmh' : 'lok'}"><div class="h"><b>${id}</b><span class="tag ${rumah ? 'rmh' : 'lok'}">${tipe(o)}</span></div><div class="kn">${esc(o.Nama)}</div><div class="hint">${esc(o.Paket_Layanan)} · ${esc(o.Gaya_Rambut)}</div><div class="hint">${st === 'Selesai' ? 'Selesai ' + fmt(o.Waktu_Selesai) : fmt(o.Tanggal_Jam)}</div>${rumah && st !== 'Selesai' ? `<div class="hint">📍 ${esc(o.Alamat_Lengkap)}</div>` : ''}<div class="acts">${main}${map}${back}</div></div>`;
+        };
+        const cols = [['Menunggu', 'Menunggu', all.filter(o => o.Status === 'Menunggu').sort(byJadwal)],
+        ['Diproses', 'Diproses · dicukur / OTW', all.filter(o => o.Status === 'Diproses').sort(byJadwal)],
+        ['Selesai', 'Selesai · hari ini', doneOf(all).filter(o => isToday(o.Waktu_Selesai))]];
+        return `<h2 class="disp pg">Status pesanan</h2><div class="hint" style="margin-bottom:8px">Ubah status dengan satu ketukan. Pelanggan melihat perubahannya di tiket mereka.</div>
+      <div class="ktabs">${chips('stab', stab, cols.map(c => [c[0], c[2].length]))}</div>
+      <div class="kb">${cols.map(([k, t, l]) => `<div class="kcol ${stab === k ? 'on' : ''}"><h3 class="disp kh ${k}">${t} <span>${l.length}</span></h3>${l.length ? l.map(kcard).join('') : '<div class="empty">Kosong.</div>'}</div>`).join('')}</div>`;
+      },
       riwayat: all => {
         const done = doneOf(all).filter(o => rflt === 'Semua' || tipe(o) === rflt);
         return `<h2 class="disp pg">Riwayat selesai</h2>${chips('rflt', rflt, ['Semua', 'Di Lokasi', 'Di Rumah'].map(t => [t]))}
@@ -1151,7 +1320,7 @@
       };
       $('#bc').onclick = async e => {
         const c = e.target.closest('[data-c]'), s = e.target.closest('[data-s]'), x = e.target.closest('[data-x]');
-        if (c) { const [k, v] = c.dataset.c.split('|'); if (k === 'flt') flt = v; else rflt = v; paint(); }
+        if (c) { const [k, v] = c.dataset.c.split('|'); if (k === 'flt') flt = v; else if (k === 'rflt') rflt = v; else stab = v; paint(); }
         if (x) { if (x.dataset.x === 'csv') exportCSV(lastSel); else if (x.dataset.x === 'print') print(); else load(); }
         if (s) { s.disabled = true; try { await API.status(s.dataset.id, s.dataset.s); toast(s.dataset.id + ': ' + s.dataset.s); } catch (err) { toast(err.message); } load(); }
       };
